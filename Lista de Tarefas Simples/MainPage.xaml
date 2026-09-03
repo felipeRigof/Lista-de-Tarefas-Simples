@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lista_de_Tarefas_Simples.MainPage">
+
+    <Grid Padding="20"
+          RowSpacing="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- LINHA 0: Título -->
+        <Label Grid.Row="0"
+               Text="Minhas Tarefas"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <!-- LINHA 1: Entry + Button -->
+        <Grid Grid.Row="1"
+              ColumnSpacing="10">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Entry Grid.Column="0"
+                   Placeholder="Digite sua tarefa..."
+                   PlaceholderColor="Gray"
+                   FontSize="16"
+                   x:Name="etTarefa"/>
+
+            <Button Grid.Column="1"
+                    x:Name="btAdicionar"
+                    Text="Adicionar"
+                    Clicked="btAdicionar_Clicked"/>
+
+        </Grid>
+
+        <!-- LINHA 2: Lista -->
+        <VerticalStackLayout Grid.Row="2"
+                             x:Name="listaTarefas">
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
